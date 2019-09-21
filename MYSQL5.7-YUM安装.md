@@ -12,6 +12,8 @@
 > 下载MySQL源仓库
     
     wget -c http://repo.mysql.com/mysql-community-release-el7.rpm
+
+> 修改mysql-community.repo文件，启用5.7 禁用8.0  
   
 > 安装MySQL
 
