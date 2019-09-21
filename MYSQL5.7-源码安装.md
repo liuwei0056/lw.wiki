@@ -55,10 +55,10 @@
     make  && make install
 
 ***
-## 6、创建相关mysql用户及相关目录并更改用户权限
+## 6、创建mysql用户及相关目录并更改用户权限
 
     mkdir -p /data/mysql && chown mysql.mysql -R /data/mysql/
-    cd /usr/local/ && chown mysql.mysql -R mysql5/
+    chown mysql.mysql -R /usr/local/mysql5/
 
 ***
 ## 7、手动修改MySQL默认配置文件my.conf （删除配置文件内容，添加如下内容）  
