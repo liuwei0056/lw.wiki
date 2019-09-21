@@ -13,8 +13,10 @@
     
     wget -c http://repo.mysql.com/mysql-community-release-el7.rpm
 
-> 修改mysql-community.repo文件，启用5.7 禁用8.0  
-  
+> 修改mysql-community.repo文件，启用5.7 禁用8.0  enabled=1为启用，enabled=0为禁用
+
+    vim /etc/yum.repos.d/mysql-community.repo
+
 > 安装MySQL
 
     yum install -y mysql-server
