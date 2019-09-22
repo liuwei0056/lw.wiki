@@ -45,3 +45,14 @@
     nginx 访问日志文件:/usr/local/nginx/logs/access.log
     nginx 错误日志文件:/usr/local/nginx/logs/error.log
     nginx 启动文件:/usr/local/nginx/sbin/nginx
+
+***
+
+## location规则匹配详解
+
+    =           字面精确匹配;
+    ^~          最大前缀匹配; 例如：规则^~/static/20%/aa，可以被访问/static/ /aa匹配到（注意是空格），因为匹配到了前缀/static/
+    /           不带任何前缀：最大前缀匹配; 通用匹配，任何请求都会匹配到，匹配/
+    ~           区分大小写相关的正则匹配;
+    ~*          不区分大小写无关的正则匹配;只会匹配后面的正则表达式大小写，和网页文件无关
+    !~和!~*     分别为区分大小写不匹配及不区分大小写不匹配 的正则
