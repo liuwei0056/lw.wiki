@@ -1,6 +1,7 @@
 ## 概述
 > * MYSQL是开源的关系型数据库服务器软件，目前由Oracle公司开发和维护
-> * centos7里面已经默认不提供MYSQL源，需自行下载repo源仓库
+> * CentOS7里面已经默认不提供MYSQL源，需自行下载repo源仓库
+> * CentOS7里面默认是MariaDB源，MariaDB是MySQL被Oracle公司收购之后，由原开发团队开发的，命令和MySQL命令基本一致
 > * 下载站点：http://dev.mysql.com/downloads/mysql/
 > * 官方文档：http://dev.mysql.com/doc/refman/5.7/en/
 > * MYSQL教程：https://wizardforcel.gitbooks.io/w3school-sql
@@ -19,7 +20,8 @@
 
 > 安装MySQL
 
-    yum install -y mysql-server
+    yum install -y mysql-server           #安装MySQL
+    yum install -y mariadb-server         #安装MariaDB
 
 > 查看MySQL初始密码
 
