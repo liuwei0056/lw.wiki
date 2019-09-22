@@ -12,7 +12,7 @@
 
     yum -y install gcc-c++ ncurses-devel cmake make perl gcc autoconf automake zlib libxml libgcrypt libtool bison
 
-## 2、下载boost软件包并放置在指定目录
+## 2、下载boost软件包并放置在指定目录     # 没有Boost库无法预编译
 
     wget http://nchc.dl.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz 
     tar zxvf  boost_1_59_0.tar.gz
@@ -49,6 +49,10 @@
     -DDOWNLOAD_BOOST=1 \
     -DWITH_BOOST=/usr/local/boost
 
+
+    如果Cmake失败,就：
+    rm -rf CMakeCache.txt
+
 *** 
 ## 5、编译和安装
 
@@ -57,8 +61,8 @@
 ***
 ## 6、创建mysql用户及相关目录并更改用户权限
 
-    mkdir -p /data/mysql && chown mysql.mysql -R /data/mysql/
-    chown mysql.mysql -R /usr/local/mysql5/
+    mkdir -p /data/mysql  
+    chown mysql.mysql -R /usr/local/mysql5 /data/mysql
 
 ***
 ## 7、手动修改MySQL默认配置文件my.conf （删除配置文件内容，添加如下内容）  
