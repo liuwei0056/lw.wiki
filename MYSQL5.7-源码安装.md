@@ -10,7 +10,7 @@
 *** 
 ## 1、安装依赖包
 
-    yum -y install zlib-devel openssl-devel pcre-devel perl-devel perl-CPAN perl-Data-Dumper ncurses-devel cmake bison cmake tcp_wrappers tcp_wrappers-devel
+    yum -y install gcc-c++ ncurses-devel cmake make perl gcc autoconf automake zlib libxml libgcrypt libtool bison
 
 ## 2、下载boost软件包并放置在指定目录
 
