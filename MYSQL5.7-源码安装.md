@@ -77,6 +77,11 @@
     socket = /tmp/mysql.sock
     sql_mode=NO_ENGINE_SUBSTITUTION,STRICT_TRANS_TABLES
 
+    或者
+
+    \cp -f support-files/my-large.cnf /etc/my.cnf         #5.5
+    \cp -f support-files/my-default-cnf /etc/my.cnf       #5.7
+
 ***
 ## 8、初始化MySQL
 
