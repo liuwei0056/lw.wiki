@@ -34,3 +34,8 @@
     chkconfig --add php-fpm                     #添加系统服务
     chkconfig php-fpm on                        #设置开机启动
 
+    vim /usr/local/php5/etc/php-fpm.conf
+    注释掉25行 pid = run/php-fpm.pid 前面的;
+    第148、149行修改为：
+    user = www
+    group = www
