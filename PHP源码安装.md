@@ -6,13 +6,13 @@
 
 ***
 
-## PHP源码安装步骤
+## PHP源码安装步骤(以安装PHP5.6.9为例）
 
 > * 下载源码包并解压缩进入目录中
 
-    wger -c https://www.php.net/distributions/php-7.2.22.tar.gz
-    tar zxf php-7.2.22.tar.gz
-    cd php-7.2.22
+    wget http://museum.php.net/php5/php-5.6.9.tar.gz
+    tar zxf php-5.6.9.tar.gz
+    cd php-5.6.9
 
 > * 安装依赖包
 
@@ -21,3 +21,16 @@
 > * 预编译
 
     ./configure --prefix=/usr/local/php5 --enable-fpm --enable-debug --with-gd --with-jpeg-dir --with-png-dir --with-freetype-dir --enable-mbstring --with-curl 
+
+> * 编译并安装
+
+    make && make install
+
+> * 启动PHP-FPM
+    
+    \cp php.ini-development /usr/local/php5/lib/php.ini                                     #复制php配置文件
+    \cp /usr/local/php5/etc/php-fpm.conf.default /usr/local/php5/etc/php-fpm.conf           #修改php-fpm默认配置文件名称
+    \cp /root/php-5.6.9/sapi/fpm/init.d.php.fpm /etc/init.d/php.fpm                         #从解压缩目录下拷贝写好的启动文件到启动目录
+    chkconfig --add php-fpm                     #添加系统服务
+    chkconfig php-fpm on                        #设置开机启动
+
