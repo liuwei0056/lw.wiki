@@ -66,3 +66,47 @@
 ***
 
 ## location规则匹配示例
+
+
+## 源码安装步骤详解
+
+> * 下载源码包并解压缩进入目录中
+
+
+    wget -c http://nginx.org/download/nginx-1.14.0.tar.gz 
+    tar zxf nginx-1.14.0.tar.gz
+    cd nginx-1.14.0
+
+> * 如需隐藏nginx版本信息，则在nginx目录中运行以下命令
+
+    sed -i -e 's/1.14.0//g' -e 's/nginx\//JWS/g' -e 's/"NGINX"/"JWS"/g' src/core/nginx.h
+
+> * 创建nginx用户
+
+    useradd -r -s /sbin/nologin www
+
+> * 预编译
+
+    ./configure --prefix=/usr/local/nginx --user=www --group=www --with-http_stub_status_module --with-http_ssl_module
+
+> * 编译并安装
+
+    make && make install 
+
+> * 检查nginx是否安装正确
+
+    /usr/local/nginx/sbin/nginx -t
+
+> * 设置软链接
+
+    ln -s /usr/local/nginx/sbin/nginx /usr/bin/
+
+> * 启动nginx
+
+    nginx                      #启动nginx
+    nignx -s reload            #重启nginx服务
+    nginx -V                   #查看nginx版本
+    
+   
+    
+    
