@@ -8,7 +8,8 @@
 
 ***
 
-## MySQL配置示例（192.168.3.71做master，192.168.3.72做slave）
+> MySQL配置示例（192.168.3.71做master，192.168.3.72做slave）
+
 ## MySQL主从配置方法
 > master机器上配置步骤详解
    
@@ -31,10 +32,12 @@
     
     start slave;                             #开启从库，stop slave;为关闭从库
     
-    show slave status\G                      #查看主从连接
+    show slave status\G                      #查看主从连接，显示一下信息为建立主从同步成功
 
-     Slave_IO_Running: Yes                  #I/O和SQL线程都显示YES表示主从连接正常，主从同步建立成功
-     Slave_SQL_Running: Yes
+     
+    #I/O和SQL线程都显示YES表示主从连接正常，主从同步建立成功
+    Slave_IO_Running: Yes                  
+    Slave_SQL_Running: Yes
        
 
 
