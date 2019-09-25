@@ -27,6 +27,11 @@
 
     cat /var/log/mysql.log|grep pass
 
+> MySQL设置简单密码
+
+    vim /etc/my.conf
+    validate_password=0         #在my.conf配置文件中添加此参数即可设置简单密码
+
 > 修改MySQL登录密码
 
     set password for root@localhost=password('gzyc@123');  
