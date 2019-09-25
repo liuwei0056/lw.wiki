@@ -9,31 +9,45 @@
 ***
 
 ## MySQL主从配置方法
-> master机器上配置步骤详解
+#### master机器上配置步骤详解
+
+> 1、编辑主库配置文件
    
-    vim /etc/my.cnf                       #编辑主库配置文件
+    vim /etc/my.cnf                      
     server-id = 1                         #用来标识mysql集群主从关系,master = 1 ,其他从库往后面排。
     log-bin = mysql-bin                   #定义bin-log 文件名字
     
-    #重启MySQL服务并登录             
+    #重启MySQL服务并登录    
 
-    create user 'tongbu'@'从库IP地址' identified by '密码';                           #创建tongbu用户及密码，并授权哪个IP能连接
+> 2、创建tongbu用户及密码，并授权从库IP能连接        
+
+    create user 'tongbu'@'从库IP地址' identified by '123456';    
+
+> 3、授权从库主机可以使用tongbu用户连接主库                       
     
-    grant replication slave on *.* to 'tongbu'@'从库IP地址' identified by '密码';     #授权IP地址主机可以使用tongbu用户连接主库
+    grant replication slave on *.* to 'tongbu'@'从库IP地址' identified by '123456';    
+
+> 4、查看bin-log文件序号给从库连接 
     
-    show master status;                   #查看bin-log文件给从库连接
+    show master status;                   
     
-> slave机器上配置步骤详解
+### slave机器上配置步骤详解
+> 1、连接主库，注意此bin-log文件序号要修改成主库的
 
     change master to
-    master_host='主库IP地址',master_user='tongbu',master_password='密码',master_log_file='mysql-bin.000002',master_log_pos=398;              #连接主库，注意此bin-log文件要修改成主库的
+    master_host='主库IP地址',master_user='tongbu',master_password='123456',master_log_file='mysql-bin.000002',master_log_pos=398;   
+
+> 2、开启从库，#关闭从库：stop slave;           
     
-    start slave;                             #开启从库，stop slave;为关闭从库
+    start slave;     
+
+> 3、查看主从连接信息                  
     
-    show slave status\G                      #查看主从连接，显示一下信息为建立主从同步成功
+    show slave status\G                      
 
      
-    #I/O和SQL线程都显示YES表示主从连接正常，主从同步建立成功
+###  I/O和SQL线程都显示YES表示主从连接正常，主从同步建立成功
+    
     Slave_IO_Running: Yes                  
     Slave_SQL_Running: Yes
        
