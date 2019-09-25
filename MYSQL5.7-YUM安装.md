@@ -1,5 +1,5 @@
 ## 概述
-> * MYSQL是开源的关系型数据库服务器软件，目前由Oracle公司开发和维护
+> * MYSQL是开源的、硬盘存储、典型的关系型数据库（RDBMS）软件，已经被Oracle公司收购
 > * CentOS7里面已经默认不提供MYSQL源，需自行下载repo源仓库
 > * CentOS7里面默认是MariaDB源，MariaDB是MySQL被Oracle公司收购之后，由原开发团队开发的，命令和MySQL命令基本一致
 > * 下载站点：http://dev.mysql.com/downloads/mysql/
