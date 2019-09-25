@@ -8,8 +8,6 @@
 
 ***
 
-> MySQL配置示例（192.168.3.71做master，192.168.3.72做slave）
-
 ## MySQL主从配置方法
 > master机器上配置步骤详解
    
@@ -17,18 +15,18 @@
     server-id = 1                         #用来标识mysql集群主从关系,master = 1 ,其他从库往后面排。
     log-bin = mysql-bin                   #定义bin-log 文件名字
     
-    systemctl restart mysqld              
+    #重启MySQL服务并登录             
 
-    create user 'tongbu'@'192.168.3.72' identified by '123456';           #创建tongbu用户及密码，并授权哪个IP能连接
+    create user 'tongbu'@'从库IP地址' identified by '密码';                           #创建tongbu用户及密码，并授权哪个IP能连接
     
-    grant replication slave on *.* to 'tongbu'@'192.168.3.72' identified by '123456';     #授权IP地址主机可以使用tongbu用户连接主库
+    grant replication slave on *.* to 'tongbu'@'从库IP地址' identified by '密码';     #授权IP地址主机可以使用tongbu用户连接主库
     
     show master status;                   #查看bin-log文件给从库连接
     
 > slave机器上配置步骤详解
 
     change master to
-    master_host='192.168.3.71',master_user='tongbu',master_password='123456',master_log_file='mysql-bin.000002',master_log_pos=398;              #连接主库，注意此bin-log文件要修改成主库的
+    master_host='主库IP地址',master_user='tongbu',master_password='密码',master_log_file='mysql-bin.000002',master_log_pos=398;              #连接主库，注意此bin-log文件要修改成主库的
     
     start slave;                             #开启从库，stop slave;为关闭从库
     
