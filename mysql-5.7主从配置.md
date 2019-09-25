@@ -81,9 +81,9 @@
 
 ## MySQL主主配置建立不成功示例
 
-> 示例1，参考方案如下
+### 示例1，参考方案如下
 
-     #以下信息显示主从连接未成功，请注意看I/O线程显示Connecting（连接）状态，而I/0线程是负责连接master上面的dump线程的，结合error提示，分析问题原因是没有连接上master，检查master上面的selinux是否关闭，防火墙是否关闭，此问题解决     
+> 以下信息显示主从连接未成功，请注意看I/O线程显示Connecting（连接）状态，而I/0线程是负责连接master上面的dump线程的，结合error提示，分析问题原因是没有连接上master，检查master上面的selinux是否关闭，防火墙是否关闭，此问题解决     
      
      Slave_IO_Running: Connecting
      Slave_SQL_Running: Yes
@@ -92,12 +92,9 @@
      Last_SQL_Errno: 0
      Last_SQL_Error: 
 
-> 示例1，参考方案如下
+### 示例1，参考方案如下
 
-     #以下报错信息显示主从连接未成功，请注意看I/O线程yes状态，而SQL线程no状态，证明slave已开启并且I/O线程能接收到master上的dump线程 
-     传过来的bin-log内容，也可以写入到本地的relay log文件中。结合SQL线程No状态和error提示的jf2，分析报错可能是因为SQL线程从本地 
-     relay log文件中读取到内容却无法写入到jf2库中导致的报错。原因可能是master中的jf2库是新建的，然后同步过来也要在slave上面新建jf2 
-     库，但是salve上面已经存在jf2库了，导致不能新建报错。解决方法就是删除jf2，关闭slave再开启，让jf2能同步过来，此问题解决
+> 以下报错信息显示主从连接未成功，请注意看I/O线程yes状态，而SQL线程no状态，证明slave已开启并且I/O线程能接收到master上的dump线程传过来的bin-log内容，也可以写入到本地的relay log文件中。结合SQL线程No状态和error提示的jf2，分析报错可能是因为SQL线程从本地 relay log文件中读取到内容却无法写入到jf2库中导致的报错。原因可能是master中的jf2库是新建的，然后同步过来也要在slave上面新建jf2库，但是salve上面已经存在jf2库了，导致不能新建报错。解决方法就是删除jf2，关闭slave再开启，让jf2能同步过来，此问题解决
 
      Slave_IO_Running: Yes
      Slave_SQL_Running: No
