@@ -2,7 +2,7 @@
 > * MySQL主从是什么：当主数据库master发生变化的时候，变化会实时同步（异步复制）到从数据库slave上面
 > * MySQL主从有什么用处：可以水平拓展数据库的负载能力，高可用，容错，失败切换，数据备份
 > * MySQL主从原理：在master机器上，master库发生事务变化时该事务变化会按照顺序写入到bin-log事务日志文件中，slave机器就会读取bin-log日志文件，并根据日志文件中的事务变化，在slave库中进行相应的更改
-> * MySQL master原理：主从同步开启后，master机器上会创建bin-log dump线程，当master数据发生改变时，该事件变化按照顺序写入到bin-log日志文件中，当bin-log日志文件发生变化时，bin-log dump线程会通知slave，并将响应的bin-log变化内容发送给slave
+> * MySQL master原理：主从同步开启后，master机器上会创建bin-log dump线程，当master数据发生改变时，该事件变化按照顺序写入到bin-log日志文件中，当bin-log日志文件发生变化时，bin-log dump线程会通知slave，并将相应的bin-log变化内容发送给slave
 > * MySQL slave原理：主从同步开启后，slave机器上会创建I/O线程和SQL线程，master机器上的bin-log dump线程会将bin-log的内容发送给I/O线程，此I/O线程接收到bin-log内容后，再将内容写入到本地的relay-log。SQL线程读取I/O线程写入的relay log，并且根据relay log的内容对slave数据库做相应的操作
 > * 查看进程命令：show processlist;
 
@@ -55,7 +55,7 @@
 
 ## 锁表、导出和导入数据库
 
-> 在生产环境中，数据库可能会有实时数据写入，为避免配置主从同步时造成两者数据不一致，可以缩表之后再配置主从
+> 在生产环境中，数据库可能会有实时数据写入，为避免配置主从同步时造成两者数据不一致，可以锁表之后再配置主从
 
     flush tables with read lock;         #锁表，禁止写入
     
