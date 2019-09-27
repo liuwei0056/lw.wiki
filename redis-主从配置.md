@@ -1,5 +1,6 @@
 ## 概述
-> * redis是开源的、高性能的、内存存储方式、典型的非关系型数据库，具有缓存加速功能，支持分布式集群、主从同步及高可用
+> * redis是开源的、高性能的、内存存储方式、典型的非关系型数据库，具有缓存加速功能，高可用、支持分布式集群
+> * redis数据持久化到硬盘默认是存储在/var/lib/redis/dump.rdb文件中
 > * ContOS 7中CentOS-Base.repo官方源默认已经没有redis源，需要安装扩展源epel.repo来安装redis
 > * redis官网：https://redis.io     中文网：http://www.redis.cn
 > * php连接redis服务器需要安装php-redis扩展驱动，也就是在php机器上执行安装命令：yum install -y php-redis
