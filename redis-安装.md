@@ -3,7 +3,7 @@
 > * ContOS 7中CentOS-Base.repo官方源默认已经没有redis源，需要安装扩展源epel.repo来安装redis
 > * redis官网：https://redis.io     中文网：http://www.redis.cn
 > * php连接redis服务器需要安装php-redis扩展驱动，也就是在php机器上执行安装命令：yum install -y php-redis
-> * redis支持主从同步，一主多从，主从级联，但是不支持主主同步
+> * redis可以配置主从同步，一主多从，主从级联，但是不支持主主同步
 
 ***
 
@@ -47,13 +47,15 @@
 
     slaveof 192.168.3.74 6379            #此从库参数注释掉，从库改成主库
     
-    slave-read-only no                   #从库默认只能读取，不能写入，现在修改为no代表可写
+    slave-read-only no                   #从库只读，不能写入，修改为no代表可写
 
 > redis主从对换
 
-    1、从库上注释：slaveof 主库ip 6379  变主库
+    1、从库上注释：slaveof 主库ip 6379  此机变主库
    
-    2、主库上添加：slaveof 主库ip 6379  变从库
+    2、主库上添加：slaveof 主库ip 6379  此机变从库
 
     #主从对换完成
+
+***
    
