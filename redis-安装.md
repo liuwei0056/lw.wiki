@@ -3,10 +3,11 @@
 > * ContOS 7中CentOS-Base.repo官方源默认已经没有redis源，需要安装扩展源epel.repo来安装redis
 > * redis官网：https://redis.io     中文网：http://www.redis.cn
 > * php连接redis服务器需要安装php-redis扩展驱动，也就是在php机器上执行安装命令：yum install -y php-redis
+> * redis支持主从同步，一主多从，主从级联，但是不支持主主同步
 
 ***
 
-## redis yum安装方式
+## redis使用yum安装方式
 
 > 1、由于centos7的官方源里面没有redis，所以需要先安装扩展源
 
@@ -22,10 +23,30 @@
 
 ***
 
-## redis 源码安装方式，以安装2.8.13版本为例
+## redis 主从配置方法
 
-> 下载源码包并解压缩接入目录中
+> 修改2台redis配置文件bind参数
+    
+    bind 0.0.0.0 6379                    #监听所有网段端口，允许所有网段主机连接
 
-    wget http://download.redis.io/releases/redis-2.8.13.tar.gz
-    tar zxf redis-2.8.13
-    make PREFIX=/usr/local/redis install             #由于makefile文件已经写好，我们只需要直接在源码目录执行make命令进行编译即可
+> slave从库的配置文件中增加参数
+    
+    slaveof 主库IP 6379                  #设置连接主库
+
+> 查看日志，主从同步是否连接成功
+
+    tail -f /var/log/redis/redis.log
+
+***
+
+## redis主从互换
+
+> 当redis主库宕机后，需手动在php文件中切换到redis从库上面使用，然后修改从库配置文件如下
+    
+    bind 0.0.0.0 6379    
+
+    slaveof 192.168.3.74 6379            #此从库参数注释掉，从库改成主库
+    
+    slave-read-only no                   #从库默认只能读取，不能写入，现在修改为no代表可写
+
+
