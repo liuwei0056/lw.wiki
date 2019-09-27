@@ -51,7 +51,9 @@
 
 > redis主从对换
 
-    1、从库上注释：slaveof 主库ip 6379
+    1、从库上注释：slaveof 主库ip 6379  变主库
    
-    2、主库上添加：slaveof 主库ip 6379
+    2、主库上添加：slaveof 主库ip 6379  变从库
+
+    #主从对换完成
    
