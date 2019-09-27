@@ -49,4 +49,9 @@
     
     slave-read-only no                   #从库默认只能读取，不能写入，现在修改为no代表可写
 
+> redis主从对换
 
+    1、从库上注释：slaveof 主库ip 6379
+   
+    2、主库上添加：slaveof 主库ip 6379
+   
