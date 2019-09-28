@@ -60,4 +60,7 @@
     
     worker_connections 20480;       #定义每个worker进程同时开启的最大并发连接数，即允许每个进程最多只能有这么多连接，最好让worker_processes*worker_connections/4小于系统进程打开的文件总数
 
+> http模块参数
+
+    server_tokens off;              #此参数可以隐藏nginx版本，但是不能隐藏名称
     
