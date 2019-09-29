@@ -63,4 +63,125 @@
 > http模块参数
 
     server_tokens off;              #此参数可以隐藏nginx版本，但是不能隐藏名称
+
+
+## nginx.conf配置文件参考
+
     
+    user  www www;                                    #定义用户名和用户组
+    worker_processes  2;                              #开启woeker工作进程数量
+    worker_rlimit_nofile 65535;                       #系统最大打开文件数量
+
+    #error_log  logs/error.log;                       #全局error日志
+    #error_log  logs/error.log  notice;
+    #error_log  logs/error.log  info;
+
+    pid        logs/nginx.pid;                        
+    events {
+    use epoll;                                        
+    accept_mutex on;
+    multi_accept on;
+    worker_connections  20480;                        #每个worker进程最大并发连接数
+    }
+
+
+    http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '         #定义全局访问日志格式main
+                     '$status $body_bytes_sent "$http_referer" '
+                     '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  logs/access.log  main;                                                #全局访问日志，调用前面的格式main
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    #keepalive_timeout  0;
+    keepalive_timeout  65;
+
+    #gzip  on;
+    server_tokens off;
+    server {
+        listen       80;
+        server_name  localhost;
+
+        #charset koi8-r;
+
+        access_log  logs/host.access.log  main;           #定义server段访问日志，当前虚拟主机的访问日志写入此日志内
+
+        location  / {
+              root  html;
+            index index.html index.htm;
+
+        }
+        error_page  404              /404.html;
+
+        # redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+        #
+        #location ~ \.php$ {
+        #    proxy_pass   http://127.0.0.1;
+        #}
+
+        # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+        #
+        location ~ \.php$ {                           #定义php后缀的动态网页路径
+           root           /data/php;
+           fastcgi_pass   192.168.3.73:9000;
+           fastcgi_index  index.php;
+           fastcgi_param  SCRIPT_FILENAME     $document_root$fastcgi_script_name;
+           include        fastcgi_params;
+        }
+
+        # deny access to .htaccess files, if Apache's document root
+        # concurs with nginx's one
+        #
+        #location ~ /\.ht {
+        #    deny  all;
+        #}
+    }
+
+
+    # another virtual host using mix of IP-, name-, and port-based configuration
+    #
+        }
+        error_page  404              /404.html;
+
+        # redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+        #
+        #location ~ \.php$ {
+        #    proxy_pass   http://127.0.0.1;
+        #}
+
+        # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+        #
+        location ~ \.php$ {
+           root           /data/php;
+           fastcgi_pass   192.168.3.73:9000;
+           fastcgi_index  index.php;
+           fastcgi_param  SCRIPT_FILENAME     $document_root$fastcgi_script_name;
+           include        fastcgi_params;
+        }
+
+        # deny access to .htaccess files, if Apache's document root
+        # concurs with nginx's one
+        #
+        #location ~ /\.ht {
+        #    deny  all;
+        #}
+    }
