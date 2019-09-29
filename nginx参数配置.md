@@ -1,5 +1,5 @@
 ## 概述
-> * nginx是一款轻量级web服务器、反向代理服务器，占用内存少，启动快，高并发能力强，在互联网中广发应用
+> * nginx是一款轻量级web服务器、反向代理服务器，占用内存少，启动快，高并发能力强，在互联网中广泛应用
 > * 本节内容主要是讲解nginx主配置文件nginx.conf里面的参数含义及优化
 > * nginx主要功能：正向代理和反向代理、负载均衡、动静分离、读写分离
 
@@ -64,6 +64,15 @@
 
     server_tokens off;              #此参数可以隐藏nginx版本，但是不能隐藏名称
 
+> server模块参数
+
+    proxy_pass http://www.baidu.com;                 #配置反向代理参数，例如代理到百度网站
+    proxy_set_header Host  $host;                    #重写请求头中的host字段（如果后端服务器设置有类似防盗链或者根据http请求头中的host字段来进行路由或判断功能的话，如果反向代理层的nginx不重写请求头中的host字段，将会导致请求失败）
+    proxy_set_header X-Real-IP   $remote_addr;       #一般只在与后端服务器直连的代理服务器上配置此参数
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;       #请求端真实IP地址（没有此配置的话后端真实服务器在处理时会认为所有的请求都来在反向代理服务器，如果后端有防攻击策略的话，就会被封掉）
+
+
+***
 
 ## nginx.conf配置文件参考
 
@@ -99,7 +108,7 @@
     #tcp_nopush     on;
 
     #keepalive_timeout  0;
-    keepalive_timeout  65;
+    keepalive_timeout  65;                         #客户端连接服务器的超时时间，一般默认就行
 
     #gzip  on;
     server_tokens off;
@@ -116,11 +125,11 @@
             index index.html index.htm;
 
         }
-        error_page  404              /404.html;
+        error_page  404              /404.html;            #404错误页面
 
         # redirect server error pages to the static page /50x.html
         #
-        error_page   500 502 503 504  /50x.html;
+        error_page   500 502 503 504  /50x.html;           #错误页面
         location = /50x.html {
             root   html;
         }
