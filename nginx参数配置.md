@@ -64,12 +64,20 @@
 
     server_tokens off;              #此参数可以隐藏nginx版本，但是不能隐藏名称
 
+    upstream www {              
+        server 10.0.0.7:80 weight=1 max_fails=2 fail_timeout=10;
+        server 10.0.0.8:80 weight=1 max_fails=2 fail_timeout=10;
+        server 10.0.0.9:80 weight=1 backup;
+        ip_hash;
+    }
+    #此参数配置负载均衡，一般和反向代理结合使用，起到负载均衡功能
+
 > server模块参数
 
-    proxy_pass http://www.baidu.com;                 #配置反向代理参数，例如代理到百度网站
+    proxy_pass http://www.baidu.com;                 #配置反向代理参数，起到转发功能，例如转发到百度网站
     proxy_set_header Host  $host;                    #重写请求头中的host字段（如果后端服务器设置有类似防盗链或者根据http请求头中的host字段来进行路由或判断功能的话，如果反向代理层的nginx不重写请求头中的host字段，将会导致请求失败）
-    proxy_set_header X-Real-IP   $remote_addr;       #一般只在与后端服务器直连的代理服务器上配置此参数
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;       #请求端真实IP地址（没有此配置的话后端真实服务器在处理时会认为所有的请求都来在反向代理服务器，如果后端有防攻击策略的话，就会被封掉）
+    proxy_set_header X-Real-IP   $remote_addr;       #远端IP，指上一个请求端IP
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;       #多重代理中每个请求端真实IP地址（没有此配置的话后端真实服务器在处理时会认为所有的请求都来在反向代理服务器，如果后端有防攻击策略的话，就会被封掉）
 
 
 ***
