@@ -44,3 +44,11 @@
     "192.168.3.74"
 
     #分析上述错误代码(113: No route to host)，有可能是端口不通或者防火墙已启用造成的，开放端口或者关闭防火墙解决
+
+> 示例四
+
+    2019/09/30 21:50:30 [error] 7292#0: *215 FastCGI sent in stderr: "Primary script unknown" while reading response 
+    header from upstream, client: 192.168.3.103, server: www.dz.com, request: "GET /index.php HTTP/1.1", upstream: 
+    "fastcgi://192.168.3.73:9000", host: "www.dz.com"
+
+    #遇到上述错误，请排除文件路径，目录访问用户和权限等，确实没有问题的话请关闭selinux
