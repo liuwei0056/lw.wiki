@@ -27,11 +27,52 @@
 
     cat /var/log/mysql.log|grep pass
 
+ ***
+
+## MySQL常用命令
+
+> MySQL忘记登录密码
+
+    vim /etc/my.conf
+    skip-grant-tables          #在my.conf配置文件中添加此参数即可免密登录
+
+    #免密登录MySQL后刷新用户权限
+    flush privileges;
+  
+    #然后修改用户密码之后在注释掉上述免密参数重启服务即可
+    set password for root@localhost=password('123456');
+
 > MySQL设置简单密码
 
     vim /etc/my.conf
+    
     validate_password=0         #在my.conf配置文件中添加此参数即可设置简单密码
 
 > 修改MySQL登录密码
 
-    set password for root@localhost=password('gzyc@123');  
+    set password for root@localhost=password('123456'); 
+
+> 创建MySQL数据库
+ 
+    create database test charset=utf8;              #创建数据库
+    
+    drop database jfedu;                            #删除数据库
+
+> 创建MySQL用户
+
+    create user 'root'@'%' identified by '123456';            #创建用户
+
+    drop user '用户名'@'IP地址';                               #删除用户
+
+    rename user 'xyp'@'%' to 'xxx'@'192.168.3.71';            #修改用户
+
+    grant all on *.* to root@'%' identified by '123456';      #授权用户
+
+    select user,host from mysql.user;                         #查询所有用户
+
+    show grants for test@192.168.3.73;                        #查询用户权限
+
+> MySQL刷新权限，使之立即生效
+
+    flush privileges;  
+    
