@@ -6,14 +6,53 @@
 ## LNMP配置环境
 
     1台服务器安装nignx（192.168.3.74）
-    2台服务器安装php（192.168.3.73）
+    1台服务器安装php（192.168.3.73）
     2台服务器做MySQL主从，master（192。168.3.71），slave（192.168.3.72）
+    nginx安装discuz论坛测试LNMP环境是否搭建成功
 
 ***
 
 ## LNMP配置步骤详解
 
- * nginx配置
+* nginx配置，基于源码安装，参见相关文档
+> 修改nginx配置文件
+
+    vim /data/nginx/conf/nginx.conf
+    #修改以下参数，/data/php目录为php机器上面创建的放置discuz论坛代码的目录
+
+     location  / {
+          root  html;
+          index index.php index.html index.hml;
+        }
+
+
+     location ~ \.php$ {
+           root           /data/php;
+           fastcgi_pass   192.168.3.73:9000;
+           fastcgi_index  index.php;
+           fastcgi_param  SCRIPT_FILENAME     $document_root$fastcgi_script_name;
+           include        fastcgi_params;
+        }
+
+
+    
+* PHP-FPM配置，基于yum安装，参见相关文档
+> 1、修改php-fpm主配置文件
+
+    vim /etc/php-fpm.d/www.conf
+    
+    listen = 0.0.0.0:9000                             
+    listen.allowed_clients = 192.168.3.74
+
+> 2、创建目录、上传discuz文件、目录文件授权
+
+    mkdir -p /data/php
+    
+    chmod o+w -R /data/php
+
+* mysql配置，安装方法及主从配置参见相关文档
+
+    
 
 ## LNMP配置不成功示例---php连接未成功
 > 示例一
