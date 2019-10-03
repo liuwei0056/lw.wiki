@@ -14,7 +14,7 @@
 
 ## LNMP配置步骤详解
 
-* nginx配置，基于源码安装，参见相关文档
+* nginx配置如下，基于源码安装，参见相关文档
 > 修改nginx配置文件
 
     vim /data/nginx/conf/nginx.conf
@@ -36,32 +36,37 @@
 
 
     
-* PHP-FPM配置，基于yum安装，参见相关文档
-> 1、修改php-fpm主配置文件
+* PHP-FPM配置如下，基于yum安装，参见相关文档
+> 修改php-fpm主配置文件
 
     vim /etc/php-fpm.d/www.conf
     
     listen = 0.0.0.0:9000                             
     listen.allowed_clients = 192.168.3.74
 
-> 2、创建目录、上传discuz文件、目录文件授权
+> 创建目录、上传discuz文件、目录文件授权
 
     mkdir -p /data/php
     
-    chmod o+w -R /data/php
+    chmod o+w -R /data/php               #如目录文件授权之后安装discuz还提示目录无法写，请关闭selinux
 
-* mysql配置，安装方法及主从配置参见相关文档
-
+* MySQL配置，安装方法及主从配置参见相关文档
+> master数据库上配置如下
     
+    create database test charset=utf8;                                     #创建test数据库
 
-## LNMP配置不成功示例---php连接未成功
+    grant all on *.* to admin@'192.168.3.73' identified by '123456';       #授权admin用户在192.168.3.73机器上连接的全部访问权限
+
+***
+
+## LNMP配置不成功示例---discuz无法访问
 > 示例一
     
     2019/09/30 00:43:44 [error] 7154#0: *4 recv() failed (104: Connection reset by peer) while reading response header 
     from upstream, client: 192.168.3.103, server: www.dz.com, request: "GET /index.php HTTP/1.1", upstream: 
     "fastcgi://192.168.3.73:9000", host: "192.168.3.74"
 
-    #如果访问页面出错，查看error日志出现以上错误信息，分析上述错误代码(104: Connection reset by peer)，提示对方重置连接，解决方法如下：
+    #如果访问页面出错，查看nginx的error日志出现以上错误信息，分析上述错误代码(104: Connection reset by peer)，提示对方重置连接，解决方法如下：
 
     vim /etc/php-fpm.d/www.conf
 
@@ -91,3 +96,7 @@
     "fastcgi://192.168.3.73:9000", host: "www.dz.com"
 
     #遇到上述错误，请排除文件路径，目录访问用户和权限等，确实没有问题的话请关闭selinux
+
+***
+
+> 注意事项：如果discuz安装成功之后页面显示不全，证明在nginx机器上面缺少静态文件，请把php机器上面安装之后的discuz全部文件拷贝到nginx上面的html目录下即可
