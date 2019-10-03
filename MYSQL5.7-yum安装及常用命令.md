@@ -60,13 +60,15 @@
 
 > 创建MySQL用户
 
-    create user 'root'@'%' identified by '123456';            #创建用户
+    create user test identified by '123456';                  #创建test用户，test后面不加@ip地址，默认就是%代表所有用户都可以连接
 
-    drop user '用户名'@'IP地址';                               #删除用户
+    drop user 用户名@iP地址;                                   #删除用户
 
-    rename user 'xyp'@'%' to 'xxx'@'192.168.3.71';            #修改用户
+    rename user test@% to test@192.168.3.73;                  #修改用户
 
-    grant all on *.* to root@'%' identified by '123456';      #授权用户
+    grant all on *.* to root@% identified by '123456';        #授权用户
+
+    revoke all on *.* from test@192.168.3.73;                 #取消授权
 
     select user,host from mysql.user;                         #查询所有用户
 
