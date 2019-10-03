@@ -36,7 +36,11 @@
 
 
     
-* PHP-FPM配置如下，基于yum安装，参见相关文档
+* PHP-FPM配置如下，基于yum安装
+> 安装php
+
+    yum install php php-devel php-fpm php-mysql php-redis -y
+
 > 修改php-fpm主配置文件
 
     vim /etc/php-fpm.d/www.conf
