@@ -6,7 +6,7 @@
 
 ***
 
-## nginx+tomcat+jforum部署环境
+## nginx负载均衡、动静分离+tomcat多实例+jforum部署
 
 > nginx做负载均衡和动静分离，动态网页转给tomcat服务器处理
 
@@ -103,7 +103,7 @@
 
 ***
 
-> 注意事项：如果启动tomcat提示以下错误信息，请检查JDK环境变量
+## 注意事项：如果启动tomcat提示以下错误信息，请检查JDK环境变量
 
     Neither the JAVA_HOME nor the JRE_HOME environment variable is defined
     At least one of these environment variable is needed to run this program
