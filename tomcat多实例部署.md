@@ -81,6 +81,7 @@
      #配置负载均衡参数
      
      upsteam tomcat_web {
+         ip_hash;
          server 192.168.3.73:8080 weight=100 max_fails=2 fail_timeout=15;
          server 192.168.3.73:8081 weight=100 max_fails=2 fail_timeout=15;
      }
@@ -99,7 +100,19 @@
       location ~ \.(htm|html|xml|js|png|jpg|jpeg|txt|doc|css|)$ {
           root html;
           index index.html;
+          expures 30d;
         }
+
+***
+
+## tomcat参数
+
+    /usr/local/tomcat/logs/catalina.out          #error日志
+
+    /usr/local/tomcat/logs/localhost_access_log.2019-10-14.txt      //访问日志
+
+    vim /usr/local/tomcat/conf/server.xml 
+    <Context path="/" docBase="/data/tomcat/html" debug="0" reloadable="true" />     //修改发布目录
 
 ***
 
