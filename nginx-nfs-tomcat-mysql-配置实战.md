@@ -1,30 +1,30 @@
 ## 配置简介
 
-> 1台nginx服务器做负载均衡和动静分离，动态网页转给tomcat服务器处理
+> * 1台nginx服务器做负载均衡和动静分离，动态网页转给tomcat服务器处理
 
-> 2台tomcat服务器配置多实例，每台服务器上面配置4个实例，总共8个tomcat实例
+> * 2台tomcat服务器配置多实例，每台服务器上面配置4个实例，总共8个tomcat实例
 
-> 2台MySQL服务器配置主主同步模式
+> * 2台MySQL服务器配置主主同步模式
 
-> 1台NFS服务器，统一存储网站代码文件
+> * 1台NFS服务器，统一存储网站代码文件
 
 ***
 
 ## 配置环境
 
->  一共使用4台虚拟机搭建，1台安装nginx，1台安装nfs，2台分别安装MySQL+tomcat
+> * 一共使用4台虚拟机搭建，1台安装nginx，1台安装nfs，2台分别安装MySQL+tomcat
 
->  nginx使用源码安装，版本nginx-1.14.2，服务器IP:192.168.3.74
+> * nginx使用源码安装，版本nginx-1.14.2，服务器IP:192.168.3.74
 
->  tomcat使用源码安装，版本tomcat-8.0.39，使用yum安装jdk，服务器IP：192.168.3.71+192.168.3.72
+> * tomcat使用源码安装，版本tomcat-8.0.39，使用yum安装jdk，服务器IP：192.168.3.71+192.168.3.72
 
->  MYSQL使用rpm包安装，版本mysql-community-5.7.24，服务器IP：192.168.3.71+192.168.3.72
+> * MYSQL使用rpm包安装，版本mysql-community-5.7.24，服务器IP：192.168.3.71+192.168.3.72
 
->  nfs使用yum安装，服务器IP：192.168.3.73
+> * nfs使用yum安装，服务器IP：192.168.3.73
 
->  关闭防火墙和seliunx:systemctl stop firewalld/setenforce 0
+> * 关闭防火墙和seliunx:systemctl stop firewalld/setenforce 0
 
->  192.168.3.71和192.168.3.72上面的tomcat1、2实例使用tomcat网站代码，3、4实例使用jforum网站代码
+> * 192.168.3.71和192.168.3.72上面的tomcat1、2实例使用tomcat网站代码，3、4实例使用jforum网站代码
 
 ***
 
