@@ -64,7 +64,7 @@
 
     drop user 用户名@iP地址;                                   #删除用户
 
-    rename user test@% to test@192.168.3.73;                  #修改用户
+    rename user root@'localhost' to root@'%';                 #修改用户
 
     grant all on *.* to root@% identified by '123456';        #授权用户
 
