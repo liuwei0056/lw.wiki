@@ -117,16 +117,16 @@
 > 第二步、两台服务器上分别配置4个tomcat实例，修改配置文件
  
     1、编辑：vim /usr/local/tomcat_1/conf/server.xml
-       修改发布目录为挂载目录下的/data/nfs/tomcat，插入参数：<Context path="" docBase="/data/nfs/tomcat" debug="0" reloadable="true" />
+       修改发布目录为挂载目录下的/data/nfs/tomcat，插入参数：<Context path="/" docBase="/data/nfs/tomcat" debug="0" reloadable="true" />
        
        编辑：vim /usr/local/tomcat_2/conf/server.xml   端口8005改为8006，8009改为8010，8080改为8081
-       修改发布目录为挂载目录下的/data/nfs/tomcat，插入参数：<Context path="" docBase="/data/nfs/tomcat" debug="0" reloadable="true" />
+       修改发布目录为挂载目录下的/data/nfs/tomcat，插入参数：<Context path="/" docBase="/data/nfs/tomcat" debug="0" reloadable="true" />
        
        编辑：vim /usr/local/tomcat_3/conf/server.xml   端口8005改为8007，8009改为8011，8080改为8082
-       修改发布目录为挂载目录下的/data/nfs/jforum，插入参数：<Context path="" docBase="/data/nfs/jforum" debug="0" reloadable="true" />
+       修改发布目录为挂载目录下的/data/nfs/jforum，插入参数：<Context path="/" docBase="/data/nfs/jforum" debug="0" reloadable="true" />
        
        编辑：vim /usr/local/tomcat_2/conf/server.xml   端口8005改为8008，8009改为8012，8080改为8083
-       修改发布目录为挂载目录下的/data/nfs/jforum，插入参数：<Context path="" docBase="/data/nfs/jforum" debug="0" reloadable="true" />
+       修改发布目录为挂载目录下的/data/nfs/jforum，插入参数：<Context path="/" docBase="/data/nfs/jforum" debug="0" reloadable="true" />
     
      6、分别启动4个tomcat服务：/usr/local/tomcat_1/bin/startup.sh
 
