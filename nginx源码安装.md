@@ -8,7 +8,7 @@
 
 ## nginx工作原理
     
-> * nginx模块，从结构上分为基础模块、核心模块、第三方模块
+> nginx模块，从结构上分为基础模块、核心模块、第三方模块
 
     1、基础模块
     HTTP server模块：此模块为虚拟主机模块，每个虚拟主机就代表一个网站
@@ -50,7 +50,7 @@
 
 ## location规则匹配详解
 
-> * location 规则匹配分为普通字符匹配，正则表达式匹配
+> location 规则匹配分为普通字符匹配，正则表达式匹配
     
     Location =   location ^~  location /  三种都属于普通字符串匹配
     Location ~   location ~*  location !~  location !~* 则属于正则表达式匹配。
@@ -70,38 +70,42 @@
 
 ## 源码安装步骤详解
 
-> * 下载源码包并解压缩进入目录中
+> 下载源码包并解压缩进入目录中
 
 
     wget -c http://nginx.org/download/nginx-1.14.0.tar.gz 
     tar zxf nginx-1.14.0.tar.gz
     cd nginx-1.14.0
 
-> * 如需隐藏nginx版本信息，则在nginx目录中运行以下命令
+> 安装预编译环境，依赖包
+
+    yum install -y gcc gcc-c++ make automake autoconf libtool pcre* zlib openssl openssl-devel
+
+> 如需隐藏nginx版本信息，则在nginx目录中运行以下命令
 
     sed -i -e 's/1.14.0//g' -e 's/nginx\//JWS/g' -e 's/"NGINX"/"JWS"/g' src/core/nginx.h
 
-> * 创建nginx用户
+> 创建nginx用户
 
     useradd -r -s /sbin/nologin www
 
-> * 预编译
+> 预编译
 
     ./configure --prefix=/usr/local/nginx --user=www --group=www --with-http_stub_status_module --with-http_ssl_module
 
-> * 编译并安装
+> 编译并安装
 
     make && make install 
 
-> * 检查nginx是否安装正确
+> 检查nginx是否安装正确
 
     /usr/local/nginx/sbin/nginx -t
 
-> * 设置软链接
+> 设置软链接
 
     ln -s /usr/local/nginx/sbin/nginx /usr/bin/
 
-> * 启动nginx
+> 启动nginx
 
     nginx                      #启动nginx
     nignx -s reload            #重启nginx服务
