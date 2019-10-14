@@ -66,7 +66,7 @@
 
     rename user root@'localhost' to root@'%';                 #修改用户
 
-    grant all on *.* to root@% identified by '123456';        #授权用户
+    grant all on *.* to test@'%' identified by '123456';      #授权用户
 
     revoke all on *.* from test@192.168.3.73;                 #取消授权
 
