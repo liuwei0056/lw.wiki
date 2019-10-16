@@ -45,7 +45,7 @@
      vim /etc/profile                              #使用jdk软件包需要添加JAVA_HOME永久环境变量
      export JAVA_HOME=/usr/local/jdk/
 
-     #如果使用yum安装的jdk不需要配置环境变量
+     #如果使用yum安装的jdk则不需要配置环境变量
      yum install -y *jdk   
 
 >  启动tomcat
