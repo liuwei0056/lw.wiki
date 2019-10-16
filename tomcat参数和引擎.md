@@ -21,22 +21,40 @@
 
      /usr/local/tomcat/bin/shutdown.sh            #停止tomcat
 
-***
-
-## yum安装tomcat
- 
-    yum install -y tomcat
-    
-    rpm -ql tomcat                 #查看安装的配置文件目录
-  
-> yum安装jdk
-     
-    yum install -y *jdk   
-
 >  tomcat默认发布目录
 
      /usr/local/tomcat/webapps/                #如需使用默认/访问，把网站代码文件放到/usr/local/tomcat/webapps/ROOT/目录下面
 
+***
+
+## yum安装tomcat
+ 
+> yum安装tomcat和jdk
+
+    yum install -y tomcat
+    
+    yum install -y *jdk   
+
+> 查看安装目录
+
+    rpm -ql tomcat    
+
+> yum安装的jdk在更改Apr连接器编译native的时候会报错，提示没有JAVA_HOME环境，错误如下
+
+    [root@localhost native]# ./configure --with-apr=/usr/bin/apr-1-config
+    checking build system type... x86_64-unknown-linux-gnu
+    checking host system type... x86_64-unknown-linux-gnu
+    checking target system type... x86_64-unknown-linux-gnu
+    checking for a BSD-compatible install... /usr/bin/install -c
+    checking for working mkdir -p... yes
+    Tomcat Native Version: 1.2.10
+    checking for chosen layout... tcnative
+    checking for APR... yes
+    configure: APR 1.4.8 detected.
+    setting CC to "gcc"
+    setting CPP to "gcc -E"
+    checking for JDK location... configure: error: Java Home not defined. Rerun with --with-java-home=... parameter
+    
 ***
 
 ## tomcat连接器介绍
@@ -45,7 +63,9 @@
 > * nio(non-blocking I/O)，是一种新的I/O操作方式，拥有更好的并发运行性能，新版tomcat已经默认使用这种模式。
 > * Apr，这种模式大大地提高Tomcat对静态文件的处理性能。从操作系统级别来解决异步的IO问题，大幅度的提高性能，大公司一般使用这种模式。
 
-> tomcat修改成Apr模式
+***
+
+## tomcat修改成Apr模式
 
 > 1、安装apr
 
@@ -55,7 +75,8 @@
 
     cd /usr/local/tomcat/bin/
     tar xzfv tomcat-native.tar.gz
-    cd tomcat-native-1.1.33-src/jni/native/
+    cd tomcat-native-1.1.33-src/native/
+    
     ./configure --with-apr=/usr/bin/apr-1-config
     make && make install
 
@@ -74,10 +95,17 @@
     把上述参数中protocol的值修改为:
     protocol="org.apache.coyote.http11.Http11AprProtocol"
 
+> 查看是否修改成功
+
+    tail -fn 50 /usr/local/tomcat_1/logs/catalina.out
+
+    出现["ajp-apr-8009"]参数字样则表示修改Apr连接器成功
+
 ***
 
-    
-> 配置文件server.xml优化方案
+## tomcat参数优化
+   
+> 除了修改连接器之外，还可以修改配置文件server.xml优化
 
     <Connector port="8080"   
         protocol="org.apache.coyote.http11.Http11NioProtocol"  
