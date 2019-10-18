@@ -101,6 +101,14 @@
 
     #遇到上述错误，请排除文件路径，目录访问用户和权限等，确实没有问题的话请关闭selinux
 
+> 示例五
+
+    2019/10/18 01:20:33 [error] 8081#0: *960 FastCGI sent in stderr: "Primary script unknown" while reading response 
+    header from upstream, client: 113.68.152.129, server: localhost, request: "GET / HTTP/1.1", upstream: 
+    "fastcgi://127.0.0.1:9000", host: "49.235.223.145"
+
+    #访问网站提示'File not found'错误，并且查看nginx错误日志如上所示，请检查参数是否修改为$document_root
+
 ***
 
 > 注意事项：如果discuz安装成功之后页面显示不全，证明在nginx机器上面缺少静态文件，请把php机器上面安装之后的discuz全部文件拷贝到nginx上面的html目录下即可
