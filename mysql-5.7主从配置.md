@@ -32,7 +32,13 @@
     show master status;                   
     
 ### slave机器上配置步骤详解
-> 1、连接主库，注意此bin-log文件序号要修改成主库的
+
+> 1、编辑从库配置文件
+   
+    vim /etc/my.cnf                      
+    server-id = 2 
+
+> 2、连接主库，注意此bin-log文件序号要修改成主库的
 
     change master to
     master_host='主库IP地址',master_user='tongbu',master_password='123456',master_log_file='mysql-bin.000002',master_log_pos=398;   
